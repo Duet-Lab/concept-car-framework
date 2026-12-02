@@ -14,9 +14,9 @@ Each skill is a folder under `skills/` with a `SKILL.md` in the Anthropic skill 
 
 ### `duet-concept-car`
 
-The genre of the concept car: a document that says in its author's own language what a system is meant to be, the built and the not yet built, and why. `SKILL.md` gives the role of such a document and how to read and edit one; the references cover writing one from scratch, reviewing one, and the background of the genre. It is not meant to load on keywords. Its description gives an agent two occasions only: you invoke it by name, or the header of an existing concept car points to it.
+The genre of the concept car: a document that says in its author's own language what a system is meant to be, the built and the not yet built, and why. `SKILL.md` gives the role of such a document and how to read and edit one; the references cover writing one from scratch, reviewing one, and the background of the genre. It is not meant to load on keywords. Its description gives an agent two occasions only: you invoke it by name, or you are working with an existing concept car (`folder-type: concept-car` or a document whose opening names the skill).
 
-The first call is `/duet-concept-car` with what you want to draw. The result is one file, or `concept-car/INDEX.md` in a Duet workspace: a header that says how to treat the document, and the first strokes.
+The first call is `/duet-concept-car` with what you want to draw. The result is one file, or `concept-car/INDEX.md` (`folder-type: concept-car`) in a Duet workspace: a clean prose opening that says how to treat the document, and the first strokes.
 
 In a Duet workspace, declare it in the manifest, with the name the workspace gives this repository in `git_repos`:
 

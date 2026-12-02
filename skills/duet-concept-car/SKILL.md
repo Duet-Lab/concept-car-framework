@@ -1,6 +1,6 @@
 ---
 name: duet-concept-car
-description: 'Load only when the user invokes it by name, or when a document marked `genre: concept-car` points here.'
+description: 'Load only when the user invokes it by name, or when working with a concept car (`folder-type: concept-car`, or a document whose header names this skill).'
 ---
 
 # Concept car

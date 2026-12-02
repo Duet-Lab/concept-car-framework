@@ -7,48 +7,58 @@ How to write a concept car from scratch, grow it, and place it among others. The
 Four things decide the shape of the document. Take them from the author's words. Where the author has not said, ask rather than assume: a concept car built on an invented premise shows someone else's concept.
 
 - **Whose head it is for.** The author reads it to hold the whole in one pass. Write in the language the author thinks in.
-- **What it is about.** In the author's own words: what they are doing here.
-- **Where the current state lives.** Which specs and code describe what exists today, so the header can point there and the document can stay free of it.
+- **What it is about.** In the author's own words: what they are doing here, and which product or prototype it governs.
+- **Where the current state lives.** Which specs or README describe what exists today, so the opening can point there and the document can stay free of exact contracts.
 - **The pin.** Which open choices the document assumes as made (see "Pins" below).
 
 ## No list of kinds
 
 There is no typology of concept cars and no fixed set of sections. A business does something and has outputs; the concept car says, in its author's language, what the author is doing here. How it splits into parts is decided on the spot, when one text stops being readable in one pass. A typology drawn from the few documents written so far would become a grid that every new one is forced into.
 
-## The header
+## Style: connected prose, no bureaucratic furniture
 
-Every concept car opens with the same two things, because the header is the only part every reader is sure to see. It tells a person or an agent who has never heard of the genre how to treat the file.
+A concept car is the author's extension of memory, meant to be read in raw Markdown as calm, connected prose. Write about the thing itself and its reasons — never as a session log, a third-person report on what the author said in chat, or a set of instructions barked at bots. Keep callout banners, disclaimer boxes, routing tables for agents, and git-status excuses out of it.
+
+## The opening
+
+In a workspace, a concept car lives in `concept-car/` and its `INDEX.md` carries a one-line frontmatter `folder-type: concept-car` (with no `description` field repeating the folder name). Outside a workspace folder, a standalone single file needs no frontmatter at all.
+
+Open `INDEX.md` (or the standalone file) with calm paragraphs in the document's language — modeled on a human architectural preamble, not a disclaimer stamp:
 
 ```markdown
 ---
-genre: concept-car
+folder-type: concept-car
 ---
 
 # <Title>
 
-> **Concept car.** This document shows <the system> as it ought to be and stays
-> open to revision. <What exists today> may not match it, because getting there
-> takes time; what is already done is described in <the specs>. It is written
-> for <author>'s own reading. It holds what the system should be and why, not
-> who decided it and when, and not the work of getting there. A place that is
-> not thought through is marked `TODO`. How to read and change a document of
-> this genre is in the `duet-concept-car` skill: load it before you edit or review.
+This is the concept car of <the system>. It expresses an intent — what <the system>
+ought to be — and stays open to revision. What is built may not match it, because
+bringing the code to it takes time; what is already done is described in <README or specs>.
+
+This document is written for <author>'s own reading, in their language and apart
+from the sources that agents rework: through it they understand and recall how
+everything is meant to work. <Either: Every line has been checked by <author>, and
+nothing changes without their consent — Or: This draft was assembled by AI from
+conversation and still awaits <author>'s line-by-line check.> How AI agents work
+with documents of this kind is described in the `duet-concept-car` skill.
+
+This is conceptual documentation, not a chronicle: it holds only what the reader
+needs — what the system should be and why. Who decided it, when, and in which ticket
+is not written here; neither is the work of bringing today's code to it or anything
+that may change tomorrow. Unfinished places are marked `TODO`.
 ```
 
-Keep `genre: concept-car` exactly as written, since tools and agents match on it. Keep the last sentence too: the skill never loads by itself, so this pointer is the only thing that brings an agent to the rules before it edits. Write the rest in the document's language, and keep every statement of the block: each one stops a reader from a particular mistake.
+Adapt the sentences naturally to the case at hand instead of pasting stiff boilerplate:
 
-Then say how the document stands, one line each where it applies:
-
-- **Intent or exploration.** Whether the author means to build this, or is working one option through at full strength before any decision to go there.
-- **How far reality is.** For example, "today no part of the system matches it".
-- **Where its content comes from.** For example, from practice and from one discussion, when the two differ in how far they can be trusted.
-- **Who changes it.** A document is written to be read by its author, which does not mean the author has read all of it. A mature one can say more: that the author has checked every line, and that an agent only proposes a change and nothing changes without the author's consent. State this only when it is true.
-- **Relation.** Which document this one branches from and what it changes.
-- **Pin.** Which open choices it assumes as made.
+- **Intent or exploration.** When the document works one option through at full strength before any decision to go there, say so plainly in the first paragraph instead of calling it an intent.
+- **How far reality is, and where the content comes from.** When nothing matches yet, or when practiced rules sit next to fresh hypotheses from one conversation, state that plainly in a sentence.
+- **Relation and pin.** When this concept car is a branch of another business or pins one cell of an open fork, state that in plain prose in the opening or right below it.
+- **Keep the quiet reference to `duet-concept-car`.** The skill never loads on keywords, so naming it in `INDEX.md` (together with `folder-type: concept-car`) is what brings an agent to these rules when no workspace prompt already did.
 
 ## Where it lives
 
-Keep the document with the author's own working materials, apart from the sources that agents rework and out of any public repository: it is written in the author's own language and holds unfiltered thinking, so it is private by nature. What goes out is the product and what is said about it in public. By default, put it in a `concept-car/` folder at the root of the business workspace (`concept-car/INDEX.md` once it spans more than one file). Raw ideas spoken aloud that have not yet reached a concept can sit beside it in `concept-car/ideas/`, one file per idea, without `genre: concept-car` (since they are input to the concept car, not part of its body). Agents rewrite code and their own instructions freely; the concept car is the author's and is redrawn at the author's request. Putting it among files that agents edit as a matter of course invites edits nobody asked for.
+Keep the document with the author's own working materials, apart from the sources that agents rework and out of any public repository: it is written in the author's own language and holds unfiltered thinking, so it is private by nature. What goes out is the product and its public specifications. By default, put it in `concept-car/` at the root of the business workspace, starting with `concept-car/INDEX.md`. Raw ideas spoken aloud that have not yet reached a concept sit beside it in `concept-car/ideas/`, one file per idea, with their own `status` / `description` / `origin` frontmatter. Agents rewrite code and their own instructions freely; the concept car is the author's and is redrawn at the author's request.
 
 ## The frame
 
@@ -73,7 +83,7 @@ A status is a claim about evidence, so do not raise it to make the document look
 ## What stays out
 
 - **History.** Who decided what, when, and in which conversation. The reason for a decision stays; the story of reaching it does not.
-- **Migration.** How to get from today's code to the target. That belongs to the work shaped from the gap.
+- **Migration and repo housekeeping.** How to get from today's code to the target, which file in a repo currently lags by a word, or routing tables for bots. Those belong to tickets, specs, or workspace notes.
 - **What may change tomorrow for everyday reasons.** Versions, current workarounds, the state of a task. These belong to tickets.
 - **Appetite, no-gos, schedule.** They belong to a proposal for work and are set when it is shaped.
 - **The exact contract of what is built.** Signatures, formats, error codes and current workarounds belong to the specs. The built parts themselves stay in the picture, at the level of what they are and why: the author reads the concept car and not the specs.
@@ -86,17 +96,17 @@ A part that has settled into exact rules can be checked by a program: a linter t
 
 ## Growing
 
-A concept car starts as one file in rough strokes, on the slice where the author's thought is sharpest. Outside a workspace that uses the folder, one file anywhere is enough. In a workspace that uses it, the first and for a while only file can be `concept-car/INDEX.md`. Do not create a folder of empty files for the slices nobody has thought about yet.
+A concept car starts as one file in rough strokes, on the slice where the author's thought is sharpest: in a workspace that uses the folder convention, that first file is `concept-car/INDEX.md`; outside one, any single file is enough. Do not create a folder of empty files for the slices nobody has thought about yet.
 
-The whole is meant to be read in one pass, so the document stays short. Raw material it grew from, such as research notes or transcripts, lives elsewhere and is found by name when needed.
+The whole is meant to be read in one pass, so each file stays concise. Raw material it grew from, such as research notes or transcripts, lives elsewhere and is found by name when needed.
 
-When a second part crystallizes beside the first, the file becomes a `concept-car/` folder: `INDEX.md` with the full header block, status lines, and a map of the documents, and one file per slice or part. A shared glossary joins them when the files really start to need common names, not before. Each child file still carries `genre: concept-car` in its frontmatter (so tools and agents recognize it when opened directly) and starts with a one-line pointer to `INDEX.md` and `duet-concept-car` instead of repeating the full header block.
+When a second part crystallizes beside the first, split the body into sibling files inside `concept-car/` while keeping `INDEX.md` (`folder-type: concept-car`) as the entry with the opening and a plain list of documents. Sibling files inside `concept-car/` carry **no YAML frontmatter**: each starts straight with `# <Title>` and a quiet one-line pointer (`What this concept car is and how to read it — [INDEX.md](INDEX.md).`). Add a shared glossary file when the files start needing common names, not before.
 
-Distinguish two ways a folder splits. **Views** (such as UX, architecture, ontology, or methodology) describe the *same* system from different angles; because they talk about the same entities, the shared glossary is what keeps a UX document and an architecture document from silently inventing incompatible models. **Subdomains** cover distinct parts of the business side by side (see below) and touch mainly at their boundaries.
+Distinguish two ways a folder splits. **Views** (such as UX, architecture, ontology, or methodology) describe the *same* system from different angles; because they talk about the same entities, a shared glossary is what keeps a UX document and an architecture document from silently inventing incompatible models. **Subdomains** cover distinct parts of the business side by side (see below) and touch mainly at their boundaries.
 
 ## Several concept cars in one business
 
-Concept cars relate by meaning. They can differ down to the table of contents, so a diff between them says nothing. State the relation in the header in a line or two instead.
+Concept cars relate by meaning. They can differ down to the table of contents, so a diff between them says nothing. State the relation in `INDEX.md` in plain prose instead.
 
 **Branch.** The root idea of the business stays, and the branch redraws a part of it, aiming to displace what is there. A branch is how an insight lands when the existing line already carries load: the old line goes into maintenance, the branch takes the full effort, and it may take over in a month or in three years. A branch that is worked on is worked on at full strength, not as a hedge. When it wins, it becomes the main line; there is no merge of texts.
 
@@ -106,19 +116,16 @@ Concept cars relate by meaning. They can differ down to the table of contents, s
 
 ## Pins
 
-A concept car usually describes and justifies a concrete product. When a fork leaves several mutually exclusive concept cars, each may come with its own alternative product, or only with the idea that one could be built. State the fork plainly in `concept-car/INDEX.md`, and give a map from each product to the documents an agent must read before touching it, so that no agent has to guess which parts bind which product. A document binds the product it describes and nothing else.
+A concept car usually describes and justifies a concrete product or prototype. When an open fork has several axes — for example, which direction to take and which platform to build on — a concept car is written from inside one world: it **pins** one combination, while `concept-car/INDEX.md` states the full fork in plain prose and says clearly which product or prototype each pin governs (and what it does not bind). The other combinations stay in the background, and each gets its own document if and when it is worked through.
 
-A product can be no more than the ideas and the concept car itself; a piece of research, in a folder or at first just a ticket; or something built, a quick prototype outside git or a project in git. Add folders for these as the concept car grows, not ahead of it. Resolve forks as early as you can.
+A pin's output can be no more than the ideas and the concept car itself; a piece of research, in a folder or at first just a ticket; or something built, a quick prototype outside git or a project in git. Add folders for these as the concept car grows, not ahead of it, and resolve forks as early as you can.
 
-
-A line of work often stands on several open choices at once: which direction to take, which platform to build on. A concept car is written from inside one world, so it pins one combination and says so in its header. The map of the open axes and which combinations have documents lives in `concept-car/INDEX.md` (or in the workspace's `INDEX.md` while there is only one file), so a reader sees the whole decision space and never mistakes one explored pin for a settled choice. The other combinations stay in the background, and each gets its own document if and when it is worked through.
-
-Do not merge the worlds into one text. A document that says "if we chose A then this, and if B then the opposite" in every section has lost the boldness that makes the genre work, and nobody dares erase one world for fear of damaging the other. The same fact can be a blocker under one pin and a ready building block under another.
+Do not merge competing worlds into one text. A document that says "if we chose A then this, and if B then the opposite" in every section has lost the boldness that makes the genre work, and nobody dares erase one world for fear of damaging the other. The same fact can be a blocker under one pin and a ready building block under another.
 
 ## Asking another agent to draft one
 
 The words of the request steer the result. "Spec", "design doc" or "RFC" pull toward schemas and API signatures. "PRD" pulls toward user stories and priority tables. "Vision" pulls toward a manifesto with no screen in it. "Shape Up pitch" makes the agent invent an appetite and close the author's forks. Give the genre in words that carry its manner:
 
-> Write a concept car for `<the system>`: mixed-fidelity, strong opinions loosely held. Describe how the system ought to be in bold present-tense strokes, free from legacy; the specs and the code hold what exists today. Keep each part at its true resolution: write settled parts with full precision, show unresolved places openly as forks or `TODO`s without faking certainty, and treat the whole canvas as erasable.
+> Write a concept car for `<the system>` in clean, connected prose without bureaucratic callouts: mixed-fidelity, strong opinions loosely held. Describe how the system ought to be and why, in bold present-tense strokes free from legacy (`specs/` and code hold exact current contracts). Keep each part at its true resolution: write settled parts with full precision and their reasons, show unresolved places openly as forks or `TODO`s without faking certainty, and treat the whole canvas as erasable.
 
-Give the agent this skill as well, or the header above, so that it knows the car is drawn to be built and that the draft waits for the author's reading.
+Give the agent this skill as well, so that it knows the car is drawn to be built and that the draft waits for the author's reading.

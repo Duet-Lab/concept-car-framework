@@ -6,7 +6,7 @@ description: What every session needs to know about the concept car of its works
 
 This workspace follows the Concept Car Framework. A business can keep a concept car in `concept-car/` at the workspace root: a bridge between its author and the AI, which says in the author's own language what the author is doing here, built and not yet built. A small business says the same in its entry file and has no folder. `concept-car/INDEX.md` is the entry and the map. If the workspace has no `concept-car/`, nothing below applies.
 
-**Read it before you work on what it describes.** Read `concept-car/INDEX.md` first. Then read what its map names for the product you are about to touch. A concept car binds the products it describes and nothing else; if the map does not name your product, nothing in the folder binds it.
+**Read it before you work on what it describes.** Read `concept-car/INDEX.md` first, and then the documents it lists for the product you are about to touch. A concept car binds the products it describes and nothing else; if `INDEX.md` does not name your product, nothing in the folder binds it.
 
 **What is built unfolds from it.** Specs and code may lag behind the concept car, but they must not contradict it. When the author decides something about the product, the decision goes into the concept car first, with its reason, and only then into the product.
 

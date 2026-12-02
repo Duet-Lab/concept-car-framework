@@ -20,7 +20,7 @@ The product contains no concept car. A concept car is written in its author's ow
 | `references/background.md` | Where the genre comes from and how to tell whether a document belongs to it |
 | `agents/openai.yaml` | Codex policy: implicit invocation allowed |
 
-**Loading.** The skill does not load on keywords. Its description names two occasions: the user invokes it by name, or a document marked `genre: concept-car` points to it. An agent that pulls in a skill nobody asked for costs the user context and attention, so the decision to load stays with the user or with the document in hand. Implicit invocation is allowed in the Codex policy only so that the second occasion works.
+**Loading.** The skill does not load on keywords. Its description names two occasions: the user invokes it by name, or an agent is working with a concept car (`folder-type: concept-car` or a document whose opening names the skill). An agent that pulls in a skill nobody asked for costs the user context and attention, so the decision to load stays with the user or with the document in hand. Implicit invocation is allowed in the Codex policy only so that the second occasion works.
 
 ## The system-prompt fragments
 
@@ -36,10 +36,10 @@ The fragments use no template variables. `ontology.md` duplicates the Ontology s
 
 ## The conventions the product defines
 
-- **Place.** A concept car lives in `concept-car/` at the root of a workspace. `concept-car/INDEX.md` is the entry: the header and the map of the documents.
-- **Marker.** `INDEX.md` and every document of the folder carry `genre: concept-car` in their frontmatter. Each document other than `INDEX.md` starts with a pointer to it and to the skill.
-- **Header.** The header says what the document shows, that it is open to revision, where the current state is described, whether it is an intent or an exploration, and that the skill is to be loaded before editing.
-- **Ideas.** `concept-car/ideas/` holds one file per idea, with `status`, `description` and `origin` in its frontmatter and no genre marker.
+- **Place.** A concept car lives in `concept-car/` at the root of a workspace. `concept-car/INDEX.md` is the entry: the opening and the list of documents.
+- **Marker.** `concept-car/INDEX.md` carries `folder-type: concept-car` in its frontmatter (without repeating the folder name in `description`). Sibling documents inside `concept-car/` carry no frontmatter and start with a one-line pointer to `INDEX.md`.
+- **Opening.** In plain prose (without callout banners), the opening says what the document shows and which product it governs, that it is open to revision, where the current state is described, whether it is an intent or an exploration, whether the author has checked it, and that the `duet-concept-car` skill describes how agents work with it.
+- **Ideas.** `concept-car/ideas/` holds one file per idea, with `status`, `description` and `origin` in its frontmatter, and `folder-type: collection` on `concept-car/ideas/INDEX.md`.
 - **Reasons.** Every decision in a concept car carries its reason. A product decision goes into the concept car first and into the product second.
 
 ## Installing in a Duet workspace

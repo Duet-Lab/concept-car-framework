@@ -15,7 +15,7 @@ The term is formed like "sidecar": a plain object that became an exact technical
 Two readings of the image are wrong for this genre, and the header of every document guards against them.
 
 - **A show car.** Some concept cars are built only for the exhibition stand, with nothing under the hood. This one is drawn so that it could be built as shown, and it stays honest about the physics. Whether it will be built is a separate matter. Most concept cars state an intent. Some work one option through at full strength before any decision, and a branch may turn out to be a dead one. None of that makes the drawing less serious.
-- **Something unfinished.** The word describes the distance to production, not the state of the drawing. A concept car can be worked out to the last detail and still be one, as long as the code has not reached it.
+- **Something unfinished.** The word does not describe the state of the drawing. A concept car can be worked out to the last detail and still be one.
 
 ## What the practice does to a business
 
@@ -31,7 +31,7 @@ The three are easy to confuse because they talk about the same system.
 |---|---|---|---|
 | Spec | what the system is | present, factual | the code changes |
 | Concept car | what the system ought to be | present, idealized | the author's concept changes |
-| Pitch or ticket | what to build next | future, bounded | a bet is placed |
+| Pitch | what could be built next | future, bounded | someone shapes a proposal |
 
 Shape Up pitches crystallize out of a concept car naturally: the problem, the vocabulary and the known limits are already in it. A pitch then adds what a concept car must not have: an appetite, no-gos and closed forks. A concept car also keeps what Shape Up leaves in the founders' heads, the long-running integrity of the whole. That matters when there are many lines of work and when one of the collaborators is an agent with no access to unspoken intuition.
 
@@ -39,7 +39,7 @@ Shape Up pitches crystallize out of a concept car naturally: the problem, the vo
 
 It is, if all of these hold:
 
-- it describes a target, not the current state;
+- it gives the whole picture as its author means it, the built and the not yet built, with the reasons;
 - it is drawn seriously, within the limits of the material, so that it could be built as shown;
 - its author is ready to redraw it;
 - it is the author's own picture of the whole, written for the author to read.
